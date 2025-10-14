@@ -1,0 +1,28 @@
+# --- Java / Spring ---
+/target/
+*.iml
+.idea/
+*.log
+*.class
+hs_err_pid*
+*.DS_Store
+
+# Spring secrets
+application-local.yml
+application-local.properties
+.env
+*.keystore
+
+# --- Node / React ---
+node_modules/
+dist/
+build/
+npm-debug.log*
+yarn-error.log*
+.vite/
+.env.local
+.env.*.local
+
+# OS junk
+.DS_Store
+Thumbs.db
