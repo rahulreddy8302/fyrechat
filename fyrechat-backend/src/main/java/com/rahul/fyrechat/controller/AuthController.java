@@ -38,8 +38,14 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody @Valid LoginRequest req) {
         var authToken = new UsernamePasswordAuthenticationToken(req.usernameOrEmail(), req.password());
-        authManager.authenticate(authToken); // throws if invalid
-        String token = jwtService.generateToken(req.usernameOrEmail()); // username in token = input key
+        authManager.authenticate(authToken);
+
+        // ✅ fetch actual user and always sign token with canonical username
+        User user = userRepo.findByUsername(req.usernameOrEmail())
+                .orElseGet(() -> userRepo.findByEmail(req.usernameOrEmail())
+                        .orElseThrow(() -> new RuntimeException("User not found")));
+
+        String token = jwtService.generateToken(user.getUsername());
         return ResponseEntity.ok(new JwtResponse(token));
     }
 }

@@ -1,4 +1,3 @@
-// src/pages/Dashboard.tsx
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
 import { auth } from '../lib/auth';

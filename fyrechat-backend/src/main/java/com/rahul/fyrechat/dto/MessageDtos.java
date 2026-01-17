@@ -9,6 +9,11 @@ public class MessageDtos {
             @NotBlank String content
     ) {}
 
+    public record SendToUserRequest(
+            @NotBlank String to,   // username or email
+            @NotBlank String content
+    ) {}
+
     public record MessageResponse(
             Long id, Long conversationId, Long senderId, Long toUserId,
             String content, long createdAtEpochMs, boolean delivered, boolean read

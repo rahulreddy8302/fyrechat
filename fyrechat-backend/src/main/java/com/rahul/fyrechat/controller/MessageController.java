@@ -52,4 +52,19 @@ public class MessageController {
         // If returned in DESC order, client can reverse to render
         return ResponseEntity.ok(msgs);
     }
+
+    @PostMapping("/send")
+    public ResponseEntity<MessageResponse> sendByUsernameOrEmail(
+            @RequestBody @Valid SendToUserRequest req,
+            Authentication auth
+    ) {
+        User sender = currentUser.require(auth);
+
+        User receiver = userRepo.findByUsername(req.to())
+                .orElseGet(() -> userRepo.findByEmail(req.to())
+                        .orElseThrow(() -> new RuntimeException("Receiver not found")));
+
+        var resp = messageService.send(sender, receiver, req.content());
+        return ResponseEntity.ok(resp);
+    }
 }

@@ -11,7 +11,7 @@ export function getStomp() {
     brokerURL: 'ws://localhost:8080/ws',
     connectHeaders: { Authorization: `Bearer ${auth.getToken()}` },
     reconnectDelay: 3000,
-    debug: () => {}, // silence logs; set console.log to debug
+    debug: () => {}, // silence logs
   });
   return client;
 }
